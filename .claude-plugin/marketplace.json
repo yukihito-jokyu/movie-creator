@@ -1,0 +1,12 @@
+{
+  "name": "movie-creator",
+  "owner": { "name": "yukihito-jokyu" },
+  "metadata": { "description": "解説動画を作るプラグイン" },
+  "plugins": [
+    {
+      "name": "movie",
+      "source": "./",
+      "description": "依頼から解説動画（video.mp4）を作る。/movie:create で頼む。"
+    }
+  ]
+}

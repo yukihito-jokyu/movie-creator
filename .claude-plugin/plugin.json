@@ -1,0 +1,6 @@
+{
+  "name": "movie",
+  "version": "0.1.0",
+  "description": "依頼から解説動画（video.mp4）を作る。/movie:create で頼む。",
+  "author": { "name": "yukihito-jokyu" }
+}

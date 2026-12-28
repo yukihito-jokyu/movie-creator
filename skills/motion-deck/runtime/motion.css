@@ -1,0 +1,40 @@
+/* motion.css — 実行系の土台（書き出される範囲と、動きの仕組みが使う規則）。外枠の機能の見た目は template/base/player.css、デッキの見た目は kit.css と theme.css に書く。 */
+
+/* ───────── コンポジション（書き出される範囲） ───────── */
+#composition {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg, #fff);
+  color: var(--ink, #111);
+  --safe-top: 120px;
+  --safe-bottom: 180px;
+  --safe-x: 100px;
+}
+#composition > [data-scene] {
+  position: absolute;
+  inset: 0;
+  display: none;
+  box-sizing: border-box;
+}
+#composition > [data-scene].is-current { display: block; z-index: 1; }
+#composition > [data-scene].is-under { display: block; z-index: 0; }
+/* 要素の出現前のちらつき防止。最初の描画で実行系が上書きする */
+#composition [data-at] { visibility: hidden; }
+#composition > [data-scene].is-current [data-at],
+#composition > [data-scene].is-under [data-at] { visibility: visible; }
+
+/* 蛍光ペン：--p（0→1）で左から塗る */
+#composition [data-anim~="highlight"] {
+  background: linear-gradient(var(--highlight, #fde68a), var(--highlight, #fde68a)) no-repeat 0 88% / calc(var(--p, 0) * 100%) 42%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* 取り消し線：--p で左から引く */
+#composition [data-anim~="strike"] {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / calc(var(--p, 0) * 100%) 0.09em;
+}
+/* 進捗バー：--p で幅が伸びる */
+#composition [data-anim~="progress"] { width: calc(var(--p, 0) * 100%); }
+
+/* ───────── 書き出しモード（?render=1） ───────── */
+html.md-render, html.md-render body { margin: 0; padding: 0; background: transparent; overflow: hidden; }

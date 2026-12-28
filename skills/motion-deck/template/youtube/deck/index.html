@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>motion-deck 入門</title>
+</head>
+<body>
+<!--
+  1つの section が script.json の1シーン（data-scene は id と同じ）。
+  data-at="文の番号か名前" で、その文が読まれ始めたときに現れる。動きは data-anim。
+  見た目は motion/kit.css の部品（.h .card .tile .code .terminal .gantt .hbars .runner …）だけで組む。
+-->
+<main id="composition" data-chapter-bar>
+
+  <!-- 表紙：左に解説役（B）が立ち、右に大きな問いかけ。ひと言は吹き出しで -->
+  <section data-scene="title" data-chrome="none" data-transition="none">
+    <div class="host" style="left:120px;top:170px;width:525px" data-at="start" data-anim="scale"></div>
+    <div class="host-say" style="left:560px;top:180px" data-at="split" data-anim="pop">一緒に見ていこう</div>
+    <div class="title-wrap">
+      <div class="sub" style="font-size:40px;margin:0" data-at="start" data-delay="10"><span class="mono">motion-deck</span> 入門</div>
+      <div class="display" style="font-size:96px;line-height:1.25;white-space:nowrap" data-at="start" data-delay="18">結局、<span class="c-coral">何がうれしい</span>の？</div>
+    </div>
+  </section>
+
+  <!-- 今日の目次：項目を1行ずつ縦に並べ、一言のあいだに上から順に出す。色は章の役割（黄＝前置き・補足、青＝本題、赤＝注意、緑＝持ち帰り） -->
+  <section data-scene="roadmap">
+    <h2 class="h" data-at="0">今日の<span class="c-cyan">目次</span></h2>
+    <div class="toc" style="margin-top:40px" data-at="0" data-delay="10" data-stagger="6">
+      <div class="cyan"><span class="num">1</span>動きのきっかけは「文」</div>
+      <div class="cyan"><span class="num">2</span>書き方は、印を付けるだけ</div>
+      <div class="yellow"><span class="num">3</span>声は、このパソコンで作る</div>
+      <div class="green"><span class="num">4</span>あなたはどうする？</div>
+    </div>
+  </section>
+
+  <!-- 時間の帯：文ごとに帯が伸び、走者が再生位置を歩く -->
+  <section data-scene="timing" data-transition="slide">
+    <div class="title-bar cyan" data-at="0" data-anim="left">
+      <div><div class="kicker">考え方</div><div class="h">動きのきっかけは「文」</div></div>
+    </div>
+    <div class="gantt" id="t-gantt" data-max="12" data-ticks="0,3,6,9,12" data-unit="秒" data-width="1720" data-label-width="260" style="margin-top:96px" data-at="0" data-delay="10" data-anim="fade">
+      <div data-label="ナレーション">
+        <div class="bar bg-paper-deep" data-start="0" data-end="3">文 0</div>
+        <div class="bar bg-cyan-soft" data-start="3" data-end="6" data-at="head" data-anim="wipe">文 1</div>
+        <div class="bar bg-yellow-soft" data-start="6" data-end="9" data-at="figure" data-anim="wipe">文 2</div>
+        <div class="bar bg-green-soft" data-start="9" data-end="12" data-at="card" data-anim="wipe">文 3</div>
+      </div>
+      <div data-label="見出し"><div class="bar" data-color="cyan" data-start="3" data-end="12" data-at="head" data-anim="wipe">表示</div></div>
+      <div data-label="図"><div class="bar" data-color="yellow" data-hatch data-start="6" data-end="12" data-at="figure" data-anim="wipe">描く</div></div>
+      <div class="runner" id="t-runner" data-size="64" style="position:absolute;top:-78px"></div>
+    </div>
+    <div class="card yellow bold" style="position:absolute;right:var(--safe-x);bottom:calc(var(--safe-bottom) + 20px)" data-at="card" data-anim="pop">長さが変わっても、追従する</div>
+  </section>
+
+  <!-- コードとターミナル：文ごとに強調する行が移る -->
+  <section data-scene="markup">
+    <h2 class="h" data-at="0">書き方は、<span class="c-cyan">印を付けるだけ</span></h2>
+    <div style="display:flex;gap:44px;margin-top:34px;align-items:flex-start">
+      <pre class="code" data-title="index.html" data-lang="html" data-width="1060" data-size="32" data-focus="1:2; 2:3-4; 3:5" data-at="0" data-delay="10">
+&lt;section data-scene="timing"&gt;
+  &lt;h2 data-at="0"&gt;見出し&lt;/h2&gt;
+  &lt;svg data-at="figure"&gt;…&lt;/svg&gt;
+  &lt;div data-at="card"
+       data-anim="pop"&gt;…&lt;/div&gt;
+&lt;/section&gt;
+</pre>
+      <div class="terminal" data-show="run" data-at="run" data-command="motion.mjs synth" data-width="600" data-size="30">
+        <div data-at="run" data-delay="26" class="dim">[synth] timing</div>
+        <div data-at="run" data-delay="34" class="dim">[synth] markup</div>
+        <div data-at="4" class="ok">原稿が同じなら [skip]</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数字：横棒グラフとタイル（TTS 比較の動画と同じ部品） -->
+  <section data-scene="speed" data-transition="wipe">
+    <div class="title-bar green" data-at="0" data-anim="left">
+      <div><div class="kicker">このMacでの実測（M4）</div><div class="h">1文字あたりの生成時間</div></div>
+    </div>
+    <div class="hbars" data-max="1.8" data-width="1180" data-label-width="300" style="margin-top:60px">
+      <div data-label="VoxCPM2" data-value="0.33" data-color="cyan" data-at="1">約0.33秒</div>
+      <div data-label="OmniVoice" data-value="0.30" data-color="green" data-at="1" data-delay="8">約0.30秒</div>
+      <div data-label="S2 Pro" data-value="1.7" data-color="coral" data-hatch data-at="1" data-delay="16">約1.7秒</div>
+    </div>
+    <div class="tile cyan" style="position:absolute;right:var(--safe-x);top:300px;width:420px" data-at="pick" data-anim="scale">
+      <div class="label">10分の解説なら</div>
+      <div class="value">約<span data-at="pick" data-anim="count" data-to="25">0</span><small>分</small></div>
+      <div class="sub-text">約4,200文字・VoxCPM2</div>
+    </div>
+    <div class="points" style="margin-top:46px">
+      <div class="point good" data-at="pick" data-delay="10" data-anim="left">ふだんは VoxCPM2（既定）</div>
+    </div>
+  </section>
+
+  <!-- 終わり：自分に関係ある？で締める。使い方ごとに、次にすることを3つ並べる -->
+  <section data-scene="summary" data-transition="iris">
+    <h2 class="h" data-at="0">あなたは<span class="c-cyan">どうする</span>？</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:50px">
+      <div class="card green" style="display:flex;flex-direction:column;gap:22px;min-height:440px" data-at="1"><div class="kicker">動画にしたい</div><div style="font-size:52px;font-weight:800;line-height:1.3">MP4に書き出す</div><p style="margin-top:auto">声に合わせて、自動で進む</p></div>
+      <div class="card yellow" style="display:flex;flex-direction:column;gap:22px;min-height:440px" data-at="2"><div class="kicker">発表で使いたい</div><div style="font-size:52px;font-weight:800;line-height:1.3">P キーで発表に</div><p style="margin-top:auto">手で1ステップずつ進める</p></div>
+      <div class="card cyan" style="display:flex;flex-direction:column;gap:22px;min-height:440px" data-at="3"><div class="kicker">パワポが要る</div><div style="font-size:52px;font-weight:800;line-height:1.3">.pptx に書き出す</div><p style="margin-top:auto">アニメーションも付く</p></div>
+    </div>
+  </section>
+
+</main>
+<!-- 読み込みはこの1行だけ（実行系・部品・theme.css・timeline.js・scenes.js を順に読み、起動する） -->
+<script src="motion/boot.js"></script>
+</body>
+</html>
