@@ -12,10 +12,10 @@ guard CommandLine.arguments.count == 3,
       let rate = Double(CommandLine.arguments[1]),
       let channelCount = UInt32(CommandLine.arguments[2]),
       channelCount == 1 || channelCount == 2,
-      let format = AVAudioFormat(commonFormat: .pcmFormatInt16,
+      let format = AVAudioFormat(commonFormat: .pcmFormatFloat32,  // The mixer rejects Int16 (-10868).
                                  sampleRate: rate,
                                  channels: channelCount,
-                                 interleaved: true) else {
+                                 interleaved: false) else {
     fail("usage: macos_pcm_player SAMPLE_RATE CHANNELS")
 }
 
@@ -39,9 +39,12 @@ func buffer(_ bytes: Data) -> AVAudioPCMBuffer {
         fail("Could not allocate a PCM buffer")
     }
     buffer.frameLength = frames
+    let channels = Int(channelCount)
     bytes.withUnsafeBytes { source in
-        if let base = source.baseAddress {
-            memcpy(buffer.mutableAudioBufferList.pointee.mBuffers.mData, base, bytes.count)
+        for index in 0..<(Int(frames) * channels) {
+            let sample = Int16(littleEndian: source.loadUnaligned(
+                fromByteOffset: index * MemoryLayout<Int16>.size, as: Int16.self))
+            buffer.floatChannelData![index % channels][index / channels] = Float(sample) / 32768
         }
     }
     return buffer
