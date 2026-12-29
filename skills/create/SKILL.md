@@ -2,6 +2,7 @@
 name: create
 description: 依頼から解説動画（video.mp4）を作る。完成した動画の修正もここから頼む。
 disable-model-invocation: true
+license: MIT
 argument-hint: <動画にしたいこと、または直したいこと>
 ---
 

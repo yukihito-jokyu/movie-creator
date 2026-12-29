@@ -2,6 +2,7 @@
 name: motion-deck
 description: ナレーションの文に合わせて動くHTMLのデッキを検査し、MP4に書き出す道具。
 disable-model-invocation: true
+license: MIT
 compatibility: Node.js 22以上（npmの依存なし）、FFmpeg、Chrome/Chromium/Edge。音声は隣の local-tts。
 ---
 

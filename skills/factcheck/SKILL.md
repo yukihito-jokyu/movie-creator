@@ -2,6 +2,7 @@
 name: factcheck
 description: 台本の事実を一次情報で確かめ、誤りを直す。
 disable-model-invocation: true
+license: MIT
 ---
 
 # factcheck

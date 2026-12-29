@@ -2,6 +2,7 @@
 name: setup
 description: 動画作成の準備。診断して足りないものを入れ、使うモデル・声・読みの確認を決める。
 disable-model-invocation: true
+license: MIT
 ---
 
 # /movie:setup

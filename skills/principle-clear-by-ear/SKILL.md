@@ -2,6 +2,7 @@
 name: principle-clear-by-ear
 description: ナレーションは、画面を見ずに音だけで分かるようにする。
 disable-model-invocation: true
+license: MIT
 ---
 
 # 音だけで分かる

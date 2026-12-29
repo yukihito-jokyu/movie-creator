@@ -2,6 +2,7 @@
 name: render
 description: 音声の長さに画面を合わせ、video.mp4 に書き出す。
 disable-model-invocation: true
+license: MIT
 ---
 
 # render

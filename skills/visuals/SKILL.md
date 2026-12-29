@@ -2,6 +2,7 @@
 name: visuals
 description: 台本の文に合わせて動く画面を、シーンごとに作る。
 disable-model-invocation: true
+license: MIT
 ---
 
 # visuals

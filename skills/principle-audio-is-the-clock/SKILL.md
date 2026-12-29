@@ -2,6 +2,7 @@
 name: principle-audio-is-the-clock
 description: 音声が時間軸。原稿を先に決め、画面の動きは秒ではなく文に結び付ける。
 disable-model-invocation: true
+license: MIT
 ---
 
 # 音声が時間軸

@@ -2,6 +2,7 @@
 name: principle-one-writer-per-file
 description: 同時に作業するときは、書くファイルを人ごとに分ける。
 disable-model-invocation: true
+license: MIT
 ---
 
 # 1つのファイルに書き手は1人

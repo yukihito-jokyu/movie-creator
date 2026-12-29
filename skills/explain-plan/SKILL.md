@@ -2,6 +2,7 @@
 name: explain-plan
 description: 作る前の計画を、図で流れを見せながら、工程を知らない人にも分かる言葉で書く。
 disable-model-invocation: true
+license: MIT
 ---
 
 # explain-plan

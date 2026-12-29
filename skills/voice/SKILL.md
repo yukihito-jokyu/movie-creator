@@ -2,6 +2,7 @@
 name: voice
 description: ナレーションを合成し、読み間違いを直す。
 disable-model-invocation: true
+license: MIT
 ---
 
 # voice

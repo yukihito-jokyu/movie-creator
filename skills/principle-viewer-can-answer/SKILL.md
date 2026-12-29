@@ -2,6 +2,7 @@
 name: principle-viewer-can-answer
 description: 見終わった人が、知らない人に聞かれて答えられる動画にする。
 disable-model-invocation: true
+license: MIT
 ---
 
 # 見た人が答えられる

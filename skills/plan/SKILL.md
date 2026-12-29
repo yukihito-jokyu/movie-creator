@@ -2,6 +2,7 @@
 name: plan
 description: 見積もりと企画。一次情報を確かめ、尺・要点・構成を決める。
 disable-model-invocation: true
+license: MIT
 ---
 
 # plan

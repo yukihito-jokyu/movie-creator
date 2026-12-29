@@ -2,6 +2,7 @@
 name: principle-show-not-caption
 description: 画面は、話している中身を図・数字・コードで見せる。原稿は貼らない。
 disable-model-invocation: true
+license: MIT
 ---
 
 # 画面で見せる

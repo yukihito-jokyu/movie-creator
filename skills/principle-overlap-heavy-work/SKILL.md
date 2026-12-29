@@ -2,6 +2,7 @@
 name: principle-overlap-heavy-work
 description: 重い処理は、使う資源が違うものどうしを重ねて待ち時間を減らす。
 disable-model-invocation: true
+license: MIT
 ---
 
 # 重い処理を重ねる

@@ -2,6 +2,7 @@
 name: add-mode
 description: 動画の作り方の型（モード）を足す・直す。
 disable-model-invocation: true
+license: MIT
 argument-hint: <どんな動画の型がほしいか>
 ---
 

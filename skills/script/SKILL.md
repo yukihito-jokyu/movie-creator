@@ -2,6 +2,7 @@
 name: script
 description: 構成から、ナレーションの台本（deck/script.json）を書く。
 disable-model-invocation: true
+license: MIT
 ---
 
 # script

@@ -2,6 +2,7 @@
 name: principle-picture-in-every-scene
 description: どのシーンも1枚の絵で伝える。カードやラベルを並べず、長い動画でも同じ形を使い回さない。
 disable-model-invocation: true
+license: MIT
 ---
 
 # 1シーンに1枚の絵

@@ -2,6 +2,7 @@
 name: polish
 description: 台本のナレーションを、文の数と意味を変えずに推敲する。
 disable-model-invocation: true
+license: MIT
 ---
 
 # polish

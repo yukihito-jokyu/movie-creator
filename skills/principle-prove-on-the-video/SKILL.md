@@ -2,6 +2,7 @@
 name: principle-prove-on-the-video
 description: できたと言う前に、書き出した動画そのもので確かめる。
 disable-model-invocation: true
+license: MIT
 ---
 
 # 動画そのもので確かめる

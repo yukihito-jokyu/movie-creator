@@ -2,6 +2,7 @@
 name: narration
 description: 解説系YouTubeナレーター（穏やかな語り口で、画面を見せながら検証結果を説明するスタイル）の話し方の特徴をまとめたもの。この話し方の特徴を知りたいとき、または原稿をこの口調に寄せたいときに参照する。
 disable-model-invocation: true
+license: MIT
 ---
 
 # narration — 話し方の特徴

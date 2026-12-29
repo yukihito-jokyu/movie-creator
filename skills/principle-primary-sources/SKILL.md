@@ -2,6 +2,7 @@
 name: principle-primary-sources
 description: 事実は、一次情報で確かめたものだけを言う。
 disable-model-invocation: true
+license: MIT
 ---
 
 # 一次情報だけを言う

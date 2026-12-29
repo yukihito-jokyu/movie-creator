@@ -69,4 +69,13 @@ GitHub から入れてあるときは、先に `/plugin marketplace remove movie
 
 ## ライセンス
 
-同梱したものは、それぞれのフォルダのライセンスに従う：`skills/natural-japanese`、`skills/yomiyasu`、`skills/local-tts/tools`、`skills/motion-deck/template/*/motion/fonts`。
+[MIT](LICENSE)。次のものは、それぞれの著作権者のライセンスに従う。
+
+| もの | ライセンス |
+|---|---|
+| `skills/local-tts` | [MIT](skills/local-tts/tools/LICENSE)（nogikun） |
+| `skills/natural-japanese` | [MIT](skills/natural-japanese/LICENSE)（coji） |
+| `skills/yomiyasu` | [MIT](skills/yomiyasu/LICENSE)、同梱の Unicode のデータは [Unicode License](skills/yomiyasu/UNICODE-LICENSE.txt) |
+| `skills/motion-deck/template/*/motion/fonts` のフォント | SIL Open Font License（各フォルダの `*OFL.txt`） |
+
+音声モデルと VOICEVOX の声は同梱していない。それぞれの規約に従う。

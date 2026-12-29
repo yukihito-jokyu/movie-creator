@@ -2,6 +2,7 @@
 name: principle-rebuild-only-what-changed
 description: やり直すのは変えた所だけ。途中で止まっても同じ結果に着く。
 disable-model-invocation: true
+license: MIT
 ---
 
 # 変えた所だけ作り直す

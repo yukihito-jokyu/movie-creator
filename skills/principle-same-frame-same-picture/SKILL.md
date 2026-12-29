@@ -2,6 +2,7 @@
 name: principle-same-frame-same-picture
 description: 見た目は今のフレームだけから決める。
 disable-model-invocation: true
+license: MIT
 ---
 
 # 同じフレームは同じ絵
