@@ -285,6 +285,16 @@ class VoiceCommandTests(unittest.TestCase):
                 'start = ["docker", "run", "--rm", "-d", "--name", "voicevox"]\n'
                 'stop = ["docker", "stop", "voicevox"]\n')
 
+    def test_voicevox_voice_is_the_style_number(self):
+        self.config.write_text('voice = "missing"\nspeaker = 3\n', encoding='utf-8')
+        with patch('local_tts.cli.say_loop') as loop, patch('local_tts.cli.ensure_server'):
+            result = self.invoke('say', 'hi', '--engine', 'voicevox', '--voice', '8')
+            self.assertEqual(result.exit_code, 0, result.output)
+            self.assertEqual(loop.call_args.args[0].config['speaker'], 8)
+            result = self.invoke('say', 'hi', '--engine', 'voicevox', '--voice', 'myvoice')
+        self.assertEqual(result.exit_code, 2)
+        self.assertIn('style number', result.output)
+
     def test_say_starts_voicevox_only_with_a_start_command(self):
         self.config.write_text('engine = "voicevox"\n', encoding='utf-8')
         with patch('local_tts.cli.say_loop'), \

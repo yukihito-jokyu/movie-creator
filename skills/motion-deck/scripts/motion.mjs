@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { findChrome, which } from './browser.mjs';
 
 const SKILL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SAMPLE_RATE = 48000;
@@ -44,10 +45,6 @@ const exists = (p) => fs.existsSync(p);
 const readJSON = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const writeJSON = (p, v) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, JSON.stringify(v, null, 2) + '\n'); };
 const sha = (s) => createHash('sha256').update(s).digest('hex').slice(0, 16);
-const which = (cmd) => {
-  const r = spawnSync(process.platform === 'win32' ? 'where' : 'which', [cmd], { encoding: 'utf8' });
-  return r.status === 0 ? r.stdout.split(/\r?\n/)[0].trim() : null;
-};
 
 function deckPaths(dir) {
   const root = path.resolve(dir || '.');
@@ -545,19 +542,6 @@ function loadTimeline(P) {
 
 // ───────────────────────── ブラウザ（Chrome DevTools Protocol） ─────────────────────────
 
-function findChrome() {
-  const env = process.env.CHROME_PATH;
-  if (env && exists(env)) return env;
-  const cands = process.platform === 'darwin'
-    ? ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium', '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge', '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser', '/Applications/Google Chrome Canary.app/Contents/MacOS/Google Chrome Canary']
-    : process.platform === 'win32'
-      ? [`${process.env['PROGRAMFILES']}\\Google\\Chrome\\Application\\chrome.exe`, `${process.env['PROGRAMFILES(X86)']}\\Google\\Chrome\\Application\\chrome.exe`, `${process.env['LOCALAPPDATA']}\\Google\\Chrome\\Application\\chrome.exe`, `${process.env['PROGRAMFILES(X86)']}\\Microsoft\\Edge\\Application\\msedge.exe`]
-      : [];
-  for (const c of cands) if (c && exists(c)) return c;
-  for (const c of ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser', 'microsoft-edge']) { const p = which(c); if (p) return p; }
-  return null;
-}
-
 class CDP {
   constructor(ws) {
     this.ws = ws;
@@ -916,7 +900,7 @@ const HELP = `motion-deck — ナレーションで動く HTML プレゼン
   check [deck] [--scene id,..] [--no-browser]
                                     原稿・HTML・配置（はみ出し）を検査する
   ssml [deck]                       原稿から build/ssml/<id>.ssml を作る
-  synth [deck] [--voice 名前] [--engine voxcpm2|omnivoice|qwen3-tts|s2]
+  synth [deck] [--voice 名前] [--engine voxcpm2|omnivoice|qwen3-tts|s2|voicevox]
         [--scenes id,..] [--force] [--dry-run]
                                     local-tts でシーンごとに音声を作る（原稿が変わったシーンだけ）
   timeline [deck] [--estimate]      音声の時刻から timeline.js と narration.m4a を作る

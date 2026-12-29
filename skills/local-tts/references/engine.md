@@ -179,7 +179,7 @@ speaker = 3
 url = "http://127.0.0.1:50021"
 ```
 
-1回だけ使うなら、設定はそのままで`--engine voicevox`を付けてもよい（話者は`speaker`、既定3）。古い書き方（`backend = "voicevox"`とルートの`url`）も読める。
+1回だけ使うなら、設定はそのままで`--engine voicevox`を付けてもよい（話者は`--voice <番号>`、なければ`speaker`、既定3。番号は`http://127.0.0.1:50021/speakers`の`styles[].id`）。古い書き方（`backend = "voicevox"`とルートの`url`）も読める。
 
 ### VOICEVOX ENGINEを起動する
 

@@ -9,6 +9,11 @@ ROUND="${2:-1}"
 SCRIPT="$DIR/deck/script.json"
 [ -f "$SCRIPT" ] || { echo "台本がありません: $SCRIPT" >&2; exit 1; }
 
+# 使うモデル。inherit なら Codex の既定
+MODEL="$(node "$(dirname "$0")/setup.mjs" get factcheck_model)"
+MODEL_ARGS=()
+[ "$MODEL" = inherit ] || MODEL_ARGS=(-m "${MODEL% *}" -c "model_reasoning_effort=\"${MODEL##* }\"")
+
 SCHEMA="$(mktemp -t factcheck-schema)"
 trap 'rm -f "$SCHEMA"' EXIT
 cat > "$SCHEMA" <<'JSON'
@@ -59,7 +64,7 @@ PROMPT="あなたは技術系YouTube動画の事実確認の担当です。フ�
 
 OUT="$DIR/factcheck.json"
 codex --search exec -s read-only -C "$DIR" --skip-git-repo-check \
-  --output-schema "$SCHEMA" -o "$OUT" "$PROMPT" < /dev/null > "$DIR/factcheck.log" 2>&1 || {
+  ${MODEL_ARGS[@]+"${MODEL_ARGS[@]}"} --output-schema "$SCHEMA" -o "$OUT" "$PROMPT" < /dev/null > "$DIR/factcheck.log" 2>&1 || {
   echo "Codex の実行に失敗しました（$DIR/factcheck.log）" >&2
   exit 1
 }

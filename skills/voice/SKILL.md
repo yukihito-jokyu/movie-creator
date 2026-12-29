@@ -14,19 +14,25 @@ disable-model-invocation: true
 
 ## 先に起動する
 
-`<tts> engine list` で `*` の付いた既定のエンジンを調べ、`<tts> server start --engine <名前>` を裏で動かす。読み込みに1分以上かかるので、見積もりの間に済ませる。すでに動いていれば使い、最後に止めない。
+設定の `engine` を `<tts> server start --engine <名前>` で、裏で動かす。`s2` が Colab なら、units が減るので声が選ばれてから。`voicevox` は下の「VOICEVOX」で起動する。読み込みに1分以上かかるので、見積もりの間に済ませる。すでに動いていれば使い、最後に止めない。
 
 ## 声の候補
 
-`<tts> voice list` の `*` を先頭に「おすすめ」として、`<使うエンジン>` のプロファイルがある声を並べる。
-`engine list` の `s2` が `Colab` なら、おすすめの声を「Colab の S2」でも出す。速く、Mac を使わないが、**非商用のみ**（収益化する動画には使えない）と選択肢に書く。
+設定の `voice`（空なら `<tts> voice list` の `*`）と `engine` の組を先頭に「おすすめ」として、そのエンジンのプロファイルがある声を並べる。
+おすすめの声は、もう一方のエンジンでも出す（`qwen3-tts` なら、`engine list` の `s2` が `Colab` のときに S2。`s2` なら `qwen3-tts`）。S2 は速く、Mac を使わないが、**非商用のみ**（収益化する動画には使えない）と選択肢に書く。
 選ばれた声のエンジンが違えば、起動したものを止めて替える。
 
-VOICEVOX は、頼まれたときだけ使う。`colima start` と `docker start voicevox` で起動し、自分が起動したものだけを最後に止める。`voice.json` に `"credit": "VOICEVOX:<キャラクター名>"` を書く。
+### VOICEVOX
+
+設定の `engine` か依頼で選ばれたときだけ使う。`<voicevox>` は `bash "<plugin>/scripts/voicevox.sh"`。
+
+- `<voicevox> start` で起動し、`<voicevox> stop` で止める。止まるのは、ここで起動したものだけ。
+- `<声>` はキャラクターの番号（`<voicevox> speakers`）。候補は、設定の声と、雰囲気の違うものを3つまで。登録した声は使えない。
+- `voice.json` に `"credit": "VOICEVOX:<キャラクター名>"` を書く。
 
 ### Colab の S2
 
-- 選ばれてから `<tts> server start --engine s2` を裏で動かす（約3分）。借りている間は units が減る。
+- `<tts> server start --engine s2` に約3分かかる。借りている間は units が減る。
 - Mac の GPU を使わないので、読みの確認や画面の検査と重ねてよい。
 - 読みを直し終えたら、書き出しを待たずに `<tts> server stop --engine s2` で返す。
 - 始められない、または途中で切れたら、同じ声の `qwen3-tts` で全シーンを作り直し、理由を最後に伝える。
@@ -44,7 +50,7 @@ node "<plugin>/skills/motion-deck/scripts/motion.mjs" synth "<動画>/deck" --vo
 
 ## 読みを確かめる
 
-合成が終わり、事実確認の直しも反映してから行う。初回は約4GBのダウンロードがあるので、環境がなければ人に了承を得る。
+設定の `reading_check` が `off` なら行わず、`reading.json` も書かない。`on` なら、合成が終わり、事実確認の直しも反映してから行う。
 
 1. シーンごとに `<tts> check --output "<動画>/deck/narration/scenes/<id>.wav"` を動かす。
 2. 文ごとに分ける。直すのは誤読だけ。
@@ -65,4 +71,4 @@ node "<plugin>/skills/motion-deck/scripts/motion.mjs" synth "<動画>/deck" --vo
   "remaining": [{ "scene": "s3", "segment": 2, "text": "原稿の文", "heard": "聞き取った読み" }] }
 ```
 
-終わり：全シーンの音声が今の台本と合い、`reading.json` がある。読みの確認ではアクセントは分からないので、聞いて確かめたとは言わない。
+終わり：全シーンの音声が今の台本と合い、`reading_check` が `on` なら `reading.json` がある。読みの確認ではアクセントは分からないので、聞いて確かめたとは言わない。

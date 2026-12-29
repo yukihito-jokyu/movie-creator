@@ -13,6 +13,7 @@ argument-hint: <動画にしたいこと、または直したいこと>
 
 - `<plugin>` は `${CLAUDE_PLUGIN_ROOT}`。`<動画>` は、今のフォルダの `videos/<タイトル>/` の絶対パス。
 - 工程と原則のスキルは Skill ツールでは呼べない。`<plugin>/skills/<名前>/SKILL.md` を Read で読む。
+- 始める前に `node "<plugin>/scripts/setup.mjs" show` で設定を読む。`doctor` に ❌ があれば、作らずに `/movie:setup` を案内する。
 - 始める前に [重い処理を重ねる](../principle-overlap-heavy-work/SKILL.md) を読む。
 
 ## 1. 見積もる
@@ -62,7 +63,7 @@ argument-hint: <動画にしたいこと、または直したいこと>
 
 - 音声と画面は、事実確認を待たずに始める。文が直っても、作り直すのはそのシーンだけで済む。
 - 長いコマンドは `run_in_background` で動かし、終わった知らせを待つ。様子を見に行かない。
-- サブエージェントは `general-purpose` を裏で動かす。指示は次の形にし、`<…>` は絶対パスに直して渡す。
+- サブエージェントは `general-purpose` を裏で動かす。モデルは設定の `plan_model`（plan）と `visuals_model`（visuals）で、`opus high` なら `model: opus`、`effort: high`。`inherit` とほかの工程は指定しない。指示は次の形にし、`<…>` は絶対パスに直して渡す。
 
 ```text
 <plugin>/skills/create/worker.md を読んでから作業してください。
@@ -79,7 +80,7 @@ argument-hint: <動画にしたいこと、または直したいこと>
 [動画そのもので確かめる](../principle-prove-on-the-video/SKILL.md) に従って確かめてから、次を伝える。
 
 - `video.mp4` のパス、長さ（目安との差）、声とエンジン
-- 一次情報の件数、事実確認の残り（不正確・言い回し）と直した回数、残った誤読
+- 一次情報の件数、事実確認の残り（不正確・言い回し）と直した回数、残った誤読（読みの確認がオフなら、確かめていないこと）
 - 試聴してほしい所（英字・数字・固有名詞）を、シーンと文で
 - `voice.json` に `credit` があれば、公開するときに要る表記
 

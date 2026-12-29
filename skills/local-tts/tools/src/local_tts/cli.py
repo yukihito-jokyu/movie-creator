@@ -30,7 +30,7 @@ home_app = typer.Typer(help="The data folder (<home>) and the move from the old 
 app.add_typer(home_app, name="home")
 
 VoiceOption = Annotated[Optional[str], typer.Option(
-    help="Voice name from `voice list`, a .s2voice path, or default.")]
+    help="Voice name from `voice list`, a .s2voice path, or default. With voicevox: a style number.")]
 EngineOption = Annotated[Optional[str], typer.Option(
     help=f"Engine: {', '.join(engines.ENGINES)} (default: `engine` in config.toml, else {engines.DEFAULT}).")]
 
@@ -63,6 +63,12 @@ def read_config(ctx):
 def load_config(ctx, voice=None, engine=None):
     """config.toml bound to one engine (--engine, `engine`, the old `backend`, or the default)."""
     config = engines.select(read_config(ctx), engine)
+    if voice and config["engine"] == "voicevox":  # No cloned voices: --voice is the style id.
+        if voice != "default":
+            if not (voice.isascii() and voice.isdigit()):
+                raise AudioError(f"With VOICEVOX, --voice is a style number from /speakers, not {voice}")
+            config["speaker"] = int(voice)
+        return config
     # `voice` may be a name from voices/ (voice = "myvoice") or a .s2voice path.
     if voice or config.get("voice"):
         voices.set_voice(config, voice or config["voice"])
