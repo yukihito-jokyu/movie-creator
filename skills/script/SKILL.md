@@ -28,4 +28,4 @@ disable-model-invocation: true
    node "<plugin>/scripts/narration.mjs" check "<動画>/deck"
    ```
 
-終わり：2つの検査が通り、量が `length_minutes` に合っている。
+終わり：2つの検査が通り、`plan.md` に写したモードの「終わり」を満たし、量が `length_minutes` に合っている。
