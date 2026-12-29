@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # plan
 
-守る原則：[一次情報だけを言う](../principle-primary-sources/SKILL.md)、[見た人が答えられる](../principle-viewer-can-answer/SKILL.md)
+守る原則：[一次情報だけを言う](../principle-primary-sources/SKILL.md)、[見た人が答えられる](../principle-viewer-can-answer/SKILL.md)、[1シーンに1枚の絵](../principle-picture-in-every-scene/SKILL.md)
 
 ## 見積もる
 
@@ -23,11 +23,11 @@ disable-model-invocation: true
 
 1. `estimate.json` の内容を変えずに深める。足りない一次情報を確かめる。
 2. [composition](../composition/SKILL.md) で構成を作る。人に質問しない。依頼で入れてほしいと言われたことは必ず入れる。
-3. `plan.md` に、依頼の要約、`notes`、要点、尺の理由、確かめたURL、構成表を書く。
+3. `plan.md` に、依頼の要約、`notes`、要点、尺の理由、確かめたURL、構成表を書く。構成表には「絵」の列を足し、何がどうなる絵かをシーンごとに1文で書く。列を上から通して読み、同じ形が続く所を変える。
 4. `plan.json` を書く。
 
 ```json
 { "title": "60文字以内", "description": "2〜3文と、一次情報のURL", "tags": ["生成AI"], "length_minutes": 6 }
 ```
 
-終わり：構成表の全シーンに役割と要点があり、事実ごとに `plan.md` のURLがある。
+終わり：構成表の全シーンに役割・要点・絵があり、事実ごとに `plan.md` のURLがある。

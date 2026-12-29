@@ -15,7 +15,7 @@ disable-model-invocation: true
 1. 画面をまとめる：`node "<plugin>/scripts/scenes.mjs" join "<動画>/deck"`
 2. 本当の尺にする：`<motion> timeline "<動画>/deck"`。「仮の尺」や「音声が古い」シーンが出たら、`synth` に戻る。
 3. 検査する：`<motion> check "<動画>/deck"`。尺が変わって出たエラーは、`scenes/<id>.html` を直して1からやり直す。
-4. 絵を見る：`<motion> still "<動画>/deck" --cues` の `out/stills/contact.png`。
+4. 絵を見る：`<motion> still "<動画>/deck" --cues` の `out/stills/contact.png`。全シーンを通して見て、[1シーンに1枚の絵](../principle-picture-in-every-scene/SKILL.md) の「確かめ方」に合わないシーンは、書き出す前に作り直す。
 5. 書き出す（裏で）：`<motion> render "<動画>/deck" --out "<動画>/video.mp4"`
 
 書き出しは中で4つに分けて並列に動く。音声の合成や、ほかの書き出しと重ねない。
