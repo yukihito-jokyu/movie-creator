@@ -50,7 +50,7 @@ Mac 向け。[Claude Code](https://code.claude.com/docs) と [Homebrew](https://
 
 | コマンド | すること |
 |---|---|
-| `/movie:create <作りたい動画>` | 計画を図で見せ、「作る」と答えると、今のフォルダの `videos/` に動画を作る。直すのもここから |
+| `/movie:create <作りたい動画>` | 計画を見せ、「作る」と答えると、今のフォルダの `videos/` に動画を作る。直すのもここから |
 | `/movie:setup` | 診断、導入、設定の変更 |
 | `/movie:add-mode <ほしい型>` | 動画の作り方の型（広く浅く、深く、比べて選ぶ など）を足す |
 
