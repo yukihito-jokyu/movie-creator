@@ -9,17 +9,17 @@ license: MIT
 
 書くもの：`deck/`（雛形、`script.json`、`lexicon.json`）
 
-守る原則：[音声が時間軸](../principle-audio-is-the-clock/SKILL.md)、[音だけで分かる](../principle-clear-by-ear/SKILL.md)、[一次情報だけを言う](../principle-primary-sources/SKILL.md)
-
 1. 雛形を作る。
 
    ```console
    node "<plugin>/skills/motion-deck/scripts/motion.mjs" init "<動画>/deck" --template youtube --title "<title>"
    ```
 
-2. `plan.md` の構成を `script.json` に書く。書式は [原稿とナレーション](../motion-deck/references/narration.md)、口調は [narration](../narration/SKILL.md)。
+2. `plan.md` の構成を、[音だけで分かる](../principle-clear-by-ear/SKILL.md) に従って `script.json` に書く。書式は [原稿とナレーション](../motion-deck/references/narration.md)、口調は [narration](../narration/SKILL.md)。
    - 1シーン＝1つの主張。2〜7文、20〜60秒。
-   - 1文＝画面の変化1つ。後から参照する文には `name` を付ける。
+   - 1文＝画面の変化1つ。後から参照する文には `name` を付ける（[音声が時間軸](../principle-audio-is-the-clock/SKILL.md)）。
+   - 事実は `plan.md` のURLで裏が取れたものだけを書く（[一次情報だけを言う](../principle-primary-sources/SKILL.md)）。
+   - 締めの質問と答えは [見た人が答えられる](../principle-viewer-can-answer/SKILL.md) に従う。
    - 全体の量は、1分あたり約420文字。
 3. 英字と記号に読みを付ける。何度も出る語は `lexicon.json`、その文だけなら `say`。
 4. 検査する。

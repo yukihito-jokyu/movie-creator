@@ -13,9 +13,8 @@ argument-hint: <動画にしたいこと、または直したいこと>
 依頼を汲み取り、計画と声を決めてもらい、`video.mp4` まで作る。人に聞くのは、計画と声の1回だけ。
 
 - `<plugin>` は `${CLAUDE_PLUGIN_ROOT}`。`<動画>` は、今のフォルダの `videos/<タイトル>/` の絶対パス。
-- 工程と原則のスキルは Skill ツールでは呼べない。`<plugin>/skills/<名前>/SKILL.md` を Read で読む。
+- 工程と原則のスキルは Skill ツールでは呼べない。`<plugin>/skills/<名前>/SKILL.md` を Read で読む。手順に原則へのリンクがあれば、その手順を行う前に原則の全文を読む。
 - 始める前に `node "<plugin>/scripts/setup.mjs" show` で設定を読む。`doctor` に ❌ があれば、作らずに `/movie:setup` を案内する。
-- 始める前に [重い処理を重ねる](../principle-overlap-heavy-work/SKILL.md) を読む。
 
 ## モード
 
@@ -28,7 +27,7 @@ argument-hint: <動画にしたいこと、または直したいこと>
 ## 1. 見積もる
 
 1. 依頼が空なら、何の動画にするかを聞く。既存の動画を直す依頼なら「直す」へ。
-2. 声のエンジンを裏で起動する：[voice](../voice/SKILL.md) の「先に起動する」。
+2. [重い処理を重ねる](../principle-overlap-heavy-work/SKILL.md) に従い、声のエンジンを裏で起動する：[voice](../voice/SKILL.md) の「先に起動する」。
 3. 待つ間にモードを選び、[plan](../plan/SKILL.md) の「見積もる」を行う。書く前に `<動画>` を作る。タイトルの `/ \ : * ? " ' < > | # % $` とバッククォートは除き、空白は `-` にする。同じ名前があれば上書きせず、末尾に `-2`、`-3` を付ける。
 4. `plan.md` の内容を会話に見せ、パスを伝える。
 5. AskUserQuestion で、次の2つを**1回で**聞く。
@@ -60,7 +59,7 @@ argument-hint: <動画にしたいこと、または直したいこと>
 | [voice](../voice/SKILL.md) 音声 | 推敲した台本 | `deck/narration/` `reading.json` | GPU | 文 |
 | [render](../render/SKILL.md) 書き出し | 事実確認・画面・音声のすべて | `video.mp4` | CPU | 全体 |
 
-動かす前に、次の4つを TODO に書いて組み方を決める。当てはまらないものは `なし：理由` と書く。
+動かす前に、[重い処理を重ねる](../principle-overlap-heavy-work/SKILL.md) と [1つのファイルに書き手は1人](../principle-one-writer-per-file/SKILL.md) に従い、次の4つを TODO に書いて組み方を決める。当てはまらないものは `なし：理由` と書く。
 
 - **先に終えること**：後ろの全部が待つもの
 - **同時に進めること**：要るものがそろい、使う資源が違うもの
@@ -102,7 +101,7 @@ argument-hint: <動画にしたいこと、または直したいこと>
 
 ## 直す
 
-直す所から後ろだけをやり直す。
+[変えた所だけ作り直す](../principle-rebuild-only-what-changed/SKILL.md) に従い、直す所から後ろだけをやり直す。
 
 | 直したいもの | やり直す工程 |
 |---|---|

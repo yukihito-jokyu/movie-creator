@@ -9,13 +9,11 @@ license: MIT
 
 書くもの：`deck/narration/` `deck/build/ssml/` `reading.json` `reading.md`
 
-守る原則：[重い処理を重ねる](../principle-overlap-heavy-work/SKILL.md)、[変えた所だけ作り直す](../principle-rebuild-only-what-changed/SKILL.md)
-
 `<tts>` は `uv run --project "<plugin>/skills/local-tts/tools" local-tts`。エンジンの導入や不調は [local-tts](../local-tts/SKILL.md)。
 
 ## 先に起動する
 
-設定の `engine` を `<tts> server start --engine <名前>` で、裏で動かす。`s2` が Colab なら、units が減るので声が選ばれてから、下の「Colab の S2」で起動する。`voicevox` は下の「VOICEVOX」で起動する。読み込みに1分以上かかるので、見積もりの間に済ませる。すでに動いていれば使い、最後に止めない。
+設定の `engine` を `<tts> server start --engine <名前>` で、裏で動かす。`s2` が Colab なら、units が減るので声が選ばれてから、下の「Colab の S2」で起動する。`voicevox` は下の「VOICEVOX」で起動する。読み込みに1分以上かかるので、見積もりの間に済ませる（[重い処理を重ねる](../principle-overlap-heavy-work/SKILL.md)）。すでに動いていれば使い、最後に止めない。
 
 ## 声の候補
 
@@ -47,7 +45,7 @@ license: MIT
 node "<plugin>/skills/motion-deck/scripts/motion.mjs" synth "<動画>/deck" --voice <声> --engine <エンジン>
 ```
 
-- 裏で動かす。同じコマンドをもう一度動かすと、文が変わったシーンだけを作り直す。
+- 裏で動かす。同じコマンドをもう一度動かすと、文が変わったシーンだけを作り直す（[変えた所だけ作り直す](../principle-rebuild-only-what-changed/SKILL.md)）。
 - 目安の表示は当てにしない。ログの1シーン目にかかった秒数と文字数から、残りを見積もる。
 - 合成どうしは重ねない。エンジンは1件ずつしか作れない。
 - 1本の中で声とエンジンを混ぜない。

@@ -9,8 +9,6 @@ license: MIT
 
 書くもの：`narration.md` `narration.polished.md` `polish.md`、`deck/script.json` `deck/lexicon.json`
 
-守る原則：[音だけで分かる](../principle-clear-by-ear/SKILL.md)、[音声が時間軸](../principle-audio-is-the-clock/SKILL.md)
-
 1. 文を書き出す：`node "<plugin>/scripts/narration.mjs" export "<動画>/deck" "<動画>/narration.md"`
 2. [natural-japanese](../natural-japanese/SKILL.md) のクイックモードで、AIっぽい言い回し、直訳調、聞き手が止まる所を直す。
 3. [yomiyasu](../yomiyasu/SKILL.md) で推敲し、`narration.polished.md` に保存する。種類は `script`、読み手は informed。意味が変わっていないかを確かめる。
@@ -19,8 +17,8 @@ license: MIT
    python3 "<plugin>/skills/yomiyasu/scripts/yomiyasu_check.py" run --source "<動画>/narration.md" --final "<動画>/narration.polished.md" --doc-type script
    ```
 
-4. 頭から通して、画面を見ずに聞くつもりで読み、主語と「何の」の抜けを足す。2と3は文を1つずつ見るので、シーンをまたぐ抜けが残りやすい。
-5. 書き戻す：`node "<plugin>/scripts/narration.mjs" apply "<動画>/deck" "<動画>/narration.polished.md"`。止まったら、文の数を元に戻す。
+4. [音だけで分かる](../principle-clear-by-ear/SKILL.md) に従い、頭から通して、画面を見ずに聞くつもりで読み、主語と「何の」の抜けを足す。2と3は文を1つずつ見るので、シーンをまたぐ抜けが残りやすい。
+5. 書き戻す：`node "<plugin>/scripts/narration.mjs" apply "<動画>/deck" "<動画>/narration.polished.md"`。止まったら、文の数を元に戻す（[音声が時間軸](../principle-audio-is-the-clock/SKILL.md)）。
 6. 読みを付け直し、[script](../script/SKILL.md) の4の検査を通す。
 7. `polish.md` に、直した文（前 → 後と理由）と、残した所の理由を書く。
 
