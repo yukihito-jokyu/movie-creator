@@ -21,7 +21,7 @@ license: MIT
 
 1. 読む：[見た目の決まり](../motion-deck/template/youtube/style.md)、[シーンの書き方](../motion-deck/references/authoring.md)、`plan.md`、`script.json`。雛形の `deck/index.html` は部品の書き方の例で、構図はまねない。
 2. [1シーンに1枚の絵](../principle-picture-in-every-scene/SKILL.md) に従い、「シーンの型」と「イメージと俯瞰の構図」から、`plan.md` の「絵」と「実物」を見比べられる構図を選ぶ。合うものがなければ、部品と SVG で描く。構図の見本は `template/youtube/index.html` にあり、大きいので使う構図だけを検索して読む。
-3. `<section data-scene="<id>">` を1つだけ書く。何を見せ、どう動かすかは [画面で見せる](../principle-show-not-caption/SKILL.md) に従う。独自の動きは [同じフレームは同じ絵](../principle-same-frame-same-picture/SKILL.md) に従い、`<id>.js` に `Motion.scene("<id>", …)` で書く。
+3. `<section data-scene="<id>">` を1つだけ書く。何を見せ、どう動かすかは [画面で見せる](../principle-show-not-caption/SKILL.md) に従う。新しい単語が出る文では、絵のその部分に名前を付ける（[新しい単語は目線を合わせる](../principle-agree-on-new-words/SKILL.md)）。独自の動きは [同じフレームは同じ絵](../principle-same-frame-same-picture/SKILL.md) に従い、`<id>.js` に `Motion.scene("<id>", …)` で書く。
 4. 自分のシーンだけの確認用デッキで検査し、絵を見る。
 
    ```console
