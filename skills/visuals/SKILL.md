@@ -14,13 +14,13 @@ license: MIT
 分担する前に、頼む側が [1つのファイルに書き手は1人](../principle-one-writer-per-file/SKILL.md) に従って決め、全員に伝える。
 
 - **割り当て**：同じ図を続けて使うシーン、同じ章のシーンは1人にまとめる。短い動画なら1人でよい。
-- **絵の割り振り**：`plan.md` の「絵」の列を渡す。分担すると前後のシーンが見えないので、変えたくなったら前後の絵とかぶらないものにする。
+- **絵の割り振り**：`plan.md` の「絵」と「実物」の列を渡す。分担すると前後のシーンが見えないので、変えたくなったら前後の絵とかぶらないものにする。
 - **そろえるもの**：全体の軸、同じものを表す色とキャラクター、章の変わり目の切り替え。
 
 ## 1シーンを作る
 
 1. 読む：[見た目の決まり](../motion-deck/template/youtube/style.md)、[シーンの書き方](../motion-deck/references/authoring.md)、`plan.md`、`script.json`。雛形の `deck/index.html` は部品の書き方の例で、構図はまねない。
-2. [1シーンに1枚の絵](../principle-picture-in-every-scene/SKILL.md) に従い、「シーンの型」と「イメージと俯瞰の構図」から、`plan.md` の「絵」に合う構図を選ぶ。合うものがなければ、部品と SVG で描く。実物は `template/youtube/index.html` にあり、大きいので使う構図だけを検索して読む。
+2. [1シーンに1枚の絵](../principle-picture-in-every-scene/SKILL.md) に従い、「シーンの型」と「イメージと俯瞰の構図」から、`plan.md` の「絵」と「実物」を見比べられる構図を選ぶ。合うものがなければ、部品と SVG で描く。構図の見本は `template/youtube/index.html` にあり、大きいので使う構図だけを検索して読む。
 3. `<section data-scene="<id>">` を1つだけ書く。何を見せ、どう動かすかは [画面で見せる](../principle-show-not-caption/SKILL.md) に従う。独自の動きは [同じフレームは同じ絵](../principle-same-frame-same-picture/SKILL.md) に従い、`<id>.js` に `Motion.scene("<id>", …)` で書く。
 4. 自分のシーンだけの確認用デッキで検査し、絵を見る。
 

@@ -19,6 +19,7 @@ license: MIT
    - 1シーン＝1つの主張。2〜7文、20〜60秒。
    - 1文＝画面の変化1つ。後から参照する文には `name` を付ける（[音声が時間軸](../principle-audio-is-the-clock/SKILL.md)）。
    - 事実は `plan.md` のURLで裏が取れたものだけを書く（[一次情報だけを言う](../principle-primary-sources/SKILL.md)）。
+   - 絵で話したら、実物がある話では「この荷物が、コードのこの行です」のように、実物のどこに当たるかを言う文を続ける。
    - 締めの質問と答えは [見た人が答えられる](../principle-viewer-can-answer/SKILL.md) に従う。
    - 全体の量は、1分あたり約420文字。
 3. 英字と記号に読みを付ける。何度も出る語は `lexicon.json`、その文だけなら `say`。
